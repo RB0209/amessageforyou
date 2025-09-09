@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Romantic Message Page</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .love-btn {
+      padding: 18px 40px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: white;
+      background: #ff6f91;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(255, 111, 145, 0.7);
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin: 20px;
+      z-index: 2;
+    }
+
+    .love-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 40px rgba(255, 111, 145, 0.9);
+    }
+
+    .bubble {
+      display: inline-block;
+      padding: 14px 22px;
+      margin: 10px;
+      border-radius: 22px;
+      font-size: 1.2rem;
+      line-height: 1.4;
+      position: absolute;
+      animation: popIn 0.5s ease forwards;
+      max-width: 60%;
+      word-wrap: break-word;
+    }
+
+    .love {
+      background-color: #ff6f91;
+      color: white;
+      border-bottom-right-radius: 6px;
+    }
+
+    .miss {
+      background-color: #fbc2eb;
+      color: #4a2c2a;
+      border-bottom-left-radius: 6px;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.5); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <button class="love-btn" onclick="startMessages()">A Message for You!</button>
+
+  <script>
+    const messages = [
+      { text: "I LOVE YOU ❤️", class: "love" },
+      { text: "I MISS YOU 💕", class: "miss" }
+    ];
+    let index = 0;
+    let interval;
+
+    function startMessages() {
+      if (interval) return;
+
+      interval = setInterval(() => {
+        const msg = document.createElement("div");
+        msg.className = `bubble ${messages[index % messages.length].class}`;
+        msg.innerText = messages[index % messages.length].text;
+
+        // random position like chat scattered around
+        const x = Math.random() * (window.innerWidth - 200);
+        const y = Math.random() * (window.innerHeight - 100);
+        msg.style.left = `${x}px`;
+        msg.style.top = `${y}px`;
+
+        document.body.appendChild(msg);
+        index++;
+      }, 800);
+    }
+  </script>
+</body>
+</html>
