@@ -45,7 +45,7 @@
       font-size: 1.2rem;
       line-height: 1.4;
       position: absolute;
-      animation: popIn 0.5s ease forwards;
+      animation: popIn 0.4s ease forwards;
       max-width: 60%;
       word-wrap: break-word;
     }
@@ -95,7 +95,7 @@
 
         document.body.appendChild(msg);
         index++;
-      }, 800);
+      }, 300); // faster speed (was 800ms, now 300ms)
     }
   </script>
 </body>
